@@ -1,158 +1,102 @@
-Perfect 🚀 I’ll generate a **professional and polished README.md** for your project.
-Here’s a full version you can drop straight into your repo 👇
+# Events & RSVP Application
 
----
+A web application for discovering events, viewing event details and recording an RSVP response. The project uses Next.js and Supabase to explore a full-stack event workflow.
 
-```markdown
-# 🎉 Events App (Next.js + Supabase)
+## Features
 
-A modern event management platform built with **Next.js 14 (App Router)**, **Supabase (Postgres + Auth)**, and **Tailwind CSS**.  
-Users can browse events, view details, and RSVP in real time.
+- Browse available events.
+- View an individual event and its details.
+- Submit an RSVP response: Yes, No or Maybe.
+- Persist event and RSVP data in a PostgreSQL database managed through Supabase.
+- Responsive interface styled with Tailwind CSS.
 
----
+## Technology
 
-## ✨ Features
-✅ Browse upcoming events  
-✅ View event details  
-✅ RSVP to events (Yes / No / Maybe)  
-✅ Supabase as a backend (Postgres + API)  
-✅ Responsive UI with Tailwind CSS  
-✅ Deployed seamlessly on Vercel  
+- **Application:** Next.js 14 (App Router)
+- **Backend services:** Supabase
+- **Database:** PostgreSQL
+- **Styling:** Tailwind CSS
+- **Deployment target:** Vercel
 
----
+## Data model
 
-## 🛠 Tech Stack
-- [Next.js 14](https://nextjs.org/) – React framework with App Router
-- [Supabase](https://supabase.com/) – Backend as a Service (Postgres + Auth + API)
-- [Tailwind CSS](https://tailwindcss.com/) – Utility-first styling
-- [Vercel](https://vercel.com/) – Deployment
+The documented data model contains three main entities:
 
----
+| Entity | Purpose |
+|---|---|
+| Users | User identity and profile information |
+| Events | Event title, description, date, city and creator |
+| RSVPs | User-to-event response and RSVP status |
 
-## 📂 Project Structure
+Relationship overview:
+
+```mermaid
+erDiagram
+    USERS ||--o{ EVENTS : creates
+    USERS ||--o{ RSVPS : submits
+    EVENTS ||--o{ RSVPS : receives
+    USERS {
+        uuid id PK
+        text name
+        text email
+    }
+    EVENTS {
+        uuid id PK
+        text title
+        date date
+        uuid created_by FK
+    }
+    RSVPS {
+        uuid id PK
+        uuid user_id FK
+        uuid event_id FK
+        text status
+    }
 ```
 
-events-app/
- ├─ app/
- │   ├─ events/
- │   │   ├─ page.js       // Events list page
- │   │   ├─ [id]/page.js  // Single event + RSVP form
- │   ├─ page.js           // Homepage
- │
- ├─ lib/
- │   └─ supabaseClient.js // Supabase connection
- │
- ├─ public/
- │   └─ favicon.ico
- │
- ├─ styles/
- │   └─ globals.css       // Tailwind / global styles
- │
- ├─ .gitignore
- ├─ package.json
- ├─ README.md
- └─ next.config.js
+## Getting started
 
+### Prerequisites
 
-````
+- Node.js compatible with the installed Next.js version
+- npm
+- A Supabase project with the required tables and access policies configured
 
----
-
-## ⚙️ Setup & Installation
-
-1️⃣ **Clone the repo**
-```bash
-git clone https://github.com/ShivamSunny26/events-app.git
-cd events-app
-````
-
-2️⃣ **Install dependencies**
+### Install dependencies
 
 ```bash
+git clone https://github.com/ShivamSunny26/rsvp-part2.git
+cd rsvp-part2
 npm install
 ```
 
-3️⃣ **Configure environment variables**
-Create a file named `.env.local` in the project root and add:
+### Configure environment variables
+
+Create `.env.local` in the project root and configure the Supabase project credentials:
 
 ```env
-NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
 NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
 ```
 
-4️⃣ **Run locally**
+Use a publishable/anon key only with appropriate Row Level Security policies. Never expose a Supabase service-role key in browser code or commit real credentials.
+
+### Run locally
 
 ```bash
 npm run dev
 ```
 
-App will be live at 👉 [http://localhost:3000](http://localhost:3000)
+Open http://localhost:3000.
 
----
+## Project structure
 
-## 🌍 Deployment
+The application uses the Next.js App Router. Event listing and detail routes live under `app/`; shared Supabase client configuration lives under `lib/`. Refer to the current source tree for exact route and component names.
 
-This project is deployed on **Vercel**.
-🔗 Live Demo: [https://kiyqtrtksissuqanfcjo.supabase.co]
-(https://kiyqtrtksissuqanfcjo.supabase.co)
----
+## Development status
 
+This is a learning/portfolio project. Verify the current database policies, authentication flow, validation and deployment configuration before using it with real users. No production demo URL is listed here because a working public application endpoint has not been verified.
 
-### 🏠 Home Page
+## Author
 
-*Displays upcoming events list.*
-
-### 📅 Event Detail
-
-*View event description + RSVP form.*
-
----
-
-## 📖 Database Schema (Supabase)
-
-**Users**
-
-```sql
-id (uuid) PK
-name (text)
-email (text)
-created_at (timestamp)
-```
-
-**Events**
-
-```sql
-id (uuid) PK
-title (text)
-description (text)
-date (date)
-city (text)
-created_by (uuid) FK → Users.id
-```
-
-**RSVPs**
-
-```sql
-id (uuid) PK
-user_id (uuid) FK → Users.id
-event_id (uuid) FK → Events.id
-status (enum: 'Yes', 'No', 'Maybe')
-```
-
----
-
-## 👨‍💻 Author
-
-Built with ❤️ by **Shivam Kumar**
-🔗 GitHub: [@Shivam](https://github.com/ShivamSunny26)
----
-
-## ⭐ Contributing
-
-Contributions are welcome! Feel free to fork this repo and submit a pull request.
-
----
-
-## 📜 License
-
-This project is licensed under the **MIT License**.
+**Shivam Kumar** · [GitHub](https://github.com/ShivamSunny26)
